@@ -1,0 +1,23 @@
+{
+	"required": true,
+	"package": "com.uhdboost.mixin.client",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+	],
+	"client": [
+		"BlockEntityRenderDispatcherMixin",
+		"GameRendererMixin",
+		"GlStateManagerMixin",
+		"LevelExtractorMixin",
+		"LevelRendererMixin",
+		"MinecraftAccessor",
+		"ParticleEngineMixin",
+		"QuadParticleRenderStateMixin",
+		"SectionCompilerMixin",
+		"ShadowFeatureRendererMixin",
+		"TextureAtlasMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}
