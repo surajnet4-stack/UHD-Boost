@@ -17,16 +17,25 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - name: Build with Gradle
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.4'
+      - name: Fix source typos
         run: |
-          chmod +x gradlew
-          ./gradlew build --no-daemon --console=plain
-      - name: Commit built jar
+          sed -i 's/seagrass, keld, shrubs/seagrass, kelp, shrubs/' README.md
+          sed -i 's/dropped when FOS is below/dropped when FPS is below/' README.md
+          sed -i '/^import net.minecraft.client.renderer.block.dispatch.BlockStateModel;$/d' src/main/java/com/uhdboost/render/FoliageCuller.java
+      - name: Regenerate Gradle wrapper
+        run: gradle wrapper --gradle-version 9.9.4 --distribution-type bin --no-daemon
+      - name: Build with Gradle
+        run: ./gradlew build --no-daemon --console=plain
+      - name: Commit jar and wrapper
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
           git add -f build/libs/uhdboost-0.1.0.jar
           if ! git diff --cached --quiet; then
-            git commit -m "Add built jar build/libs/uhdboost-0.1.0.jar"
+            git commit -m "Add built jar build/libs/uhdboost-0.1.0.jar and Gradle wrapper"
             git push
           fi
