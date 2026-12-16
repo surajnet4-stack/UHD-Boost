@@ -29,7 +29,7 @@ public final class UHDBoostConfig {
 	public static final String FILE_NAME = "uhdboost.json";
 	public static final float MIN_SCALE = 0.50F;
 	public static final float MAX_SCALE = 1.00F;
-	public static final float DEFAULT_SCALE = 0.70F;
+	public static final float DEFAULT_SCALE = 0.65F;
 
 	private static final Gson GSON = new GsonBuilder()
 			.setPrettyPrinting()
@@ -61,13 +61,13 @@ public final class UHDBoostConfig {
 	// ------------------------------------------------------------------
 
 	/**
-	 * Presets cycled by F8: DEFAULT (0.70) -> BALANCED (0.80) -> ULTRA (0.65) -> OFF -> DEFAULT.
+	 * Presets cycled by F8: DEFAULT (0.65) -> BALANCED (0.75) -> ULTRA (0.55) -> OFF -> DEFAULT.
 	 * CUSTOM is only reported by {@link #currentPreset()} when the scale was edited by hand.
 	 */
 	public enum Preset {
-		DEFAULT("default", "Default (0.70)", true, 0.70F),
-		BALANCED("balanced", "Balanced (0.80)", true, 0.80F),
-		ULTRA("ultra", "Ultra (0.65)", true, 0.65F),
+		DEFAULT("default", "Default (0.65)", true, 0.65F),
+		BALANCED("balanced", "Balanced (0.75)", true, 0.75F),
+		ULTRA("ultra", "Ultra (0.55)", true, 0.55F),
 		OFF("off", "Off", false, 1.00F),
 		CUSTOM("custom", "Custom", true, -1.0F);
 
@@ -99,7 +99,7 @@ public final class UHDBoostConfig {
 		/** Force fast leaves (cull internal faces) regardless of the graphics setting. */
 		public boolean fastLeaves = true;
 		/** Distance in blocks beyond which decorative cutout blocks skip quad submission. 0 disables. */
-		public float cutoutDistance = 28.0F;
+		public float cutoutDistance = 20.0F;
 		/** Animated block textures beyond this radius are throttled. 0 disables. */
 		public float animatedTextureRadius = 16.0F;
 	}
@@ -124,14 +124,14 @@ public final class UHDBoostConfig {
 	public static final class EntitySettings {
 		public boolean enabled = true;
 		/** Hard cap on rendered particles. 0 means unlimited. */
-		public int maxParticles = 120;
+		public int maxParticles = 80;
 		/** Skip low-priority ambient particles (falling leaves, spores) when FPS is low. */
 		public boolean skipAmbientParticles = true;
-		public int ambientFpsThreshold = 60;
+		public int ambientFpsThreshold = 75;
 		/** Disable entity ground shadows (the round shadow blobs under mobs). */
 		public boolean disableEntityShadows = true;
 		/** Render-distance cull for passive and decorative entities, in blocks. 0 disables. */
-		public float cullDistance = 32.0F;
+		public float cullDistance = 24.0F;
 		public boolean cullPassive = true;
 		/** Item frames, armor stands, paintings and other decorative entities. */
 		public boolean cullDecoration = true;
@@ -141,8 +141,6 @@ public final class UHDBoostConfig {
 
 	public static final class GlSettings {
 		public boolean enabled = true;
-		/** Skip redundant OpenGL state changes. */
-		public boolean stateCache = true;
 		/** Prefer code paths that avoid slow Intel Windows driver translations. */
 		public boolean intelSafePaths = true;
 	}
@@ -261,15 +259,15 @@ public final class UHDBoostConfig {
 
 		resolution.scale = clamp(resolution.scale, MIN_SCALE, MAX_SCALE, DEFAULT_SCALE);
 
-		foliage.cutoutDistance = clamp(foliage.cutoutDistance, 0.0F, 128.0F, 28.0F);
+		foliage.cutoutDistance = clamp(foliage.cutoutDistance, 0.0F, 128.0F, 20.0F);
 		foliage.animatedTextureRadius = clamp(foliage.animatedTextureRadius, 0.0F, 64.0F, 16.0F);
 
 		occlusion.radiusChunks = clamp(occlusion.radiusChunks, 1, 16, 4);
 		occlusion.minSolidLayers = clamp(occlusion.minSolidLayers, 1, 8, 3);
 
-		entities.maxParticles = clamp(entities.maxParticles, 0, 8192, 120);
-		entities.ambientFpsThreshold = clamp(entities.ambientFpsThreshold, 10, 240, 60);
-		entities.cullDistance = clamp(entities.cullDistance, 0.0F, 128.0F, 32.0F);
+		entities.maxParticles = clamp(entities.maxParticles, 0, 8192, 80);
+		entities.ambientFpsThreshold = clamp(entities.ambientFpsThreshold, 10, 240, 75);
+		entities.cullDistance = clamp(entities.cullDistance, 0.0F, 128.0F, 24.0F);
 	}
 
 	/** Scale that the renderer must use right now: 1.0 while the mod is disabled. */
