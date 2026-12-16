@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "uhdboost",
+	"version": "${version}",
+	"name": "UHD-Boost",
+	"description": "Client-side performance mod for Intel UHD 620 class laptops. Sub-native 3D world rendering with a sharp HUD, foliage and particle limiting, occlusion culling and light GL overhead reduction. Runs safely next to Sodium.",
+	"authors": [
+		"frz"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"main": [
+			"com.uhdboost.UHDBoost"
+		],
+		"client": [
+			"com.uhdboost.UHDBoostClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "uhdboost.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": ">=0.169.4"
+	},
+	"suggests": {
+		"sodium": "*"
+	}
+}
