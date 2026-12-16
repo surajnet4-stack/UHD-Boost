@@ -22,7 +22,7 @@ All modules are toggles in `config/uhdboost.json` and do nothing when their togg
 Every hook is wrapped in a fail-soft guard: a missing or renamed target logs one warning and is
 skipped, it never crashes the game.
 
-1. **Sub-native 3D world scaling** (`resolution.scale`, default `0.70`).
+1. **Sub-native 3D world scaling** (`resolution.scale`, default `0.65`).
    The 3D world, post effects and 3D HUD render into a smaller `MainTarget`; the result is
    upscaled back to the native main target with a **linear-filtered** fullscreen blit before the
    GUI, HUD, chat, hotbar and crosshair are drawn. Text stays at native resolution. Window resize
@@ -30,7 +30,7 @@ skipped, it never crashes the game.
 2. **Foliage and fill-rate stripping** (`foliage.*`).
    Forces fast leaves (culls faces between neighbouring leaves, including poplar leaves) in both
    the vanilla compiler and Sodium. Decorative cutout foliage (flowers, grass, ferns, vines,
-   seagrass, kelp, shrubs, leaves) beyond `cutoutDistance` (default 28 blocks) is skipped during
+   seagrass, kelp, shrubs, leaves) beyond `cutoutDistance` (default 20 blocks) is skipped during
    chunk tessellation on the vanilla renderer. Animated atlas uploads are throttled to every
    second tick while `animatedTextureRadius` is above 0.
 3. **Underground and occlusion culling** (`occlusion.*`).
@@ -39,15 +39,17 @@ skipped, it never crashes the game.
    a camera ray crosses `minSolidLayers` (default 3) separate solid blocks. `aggressive` (off by
    default) lowers the test to one layer and also culls when you are underground.
 4. **Entity, block-entity and particle limiter** (`entities.*`).
-   Hard per-frame particle cap (`maxParticles`, default 120); falling-leaf and spore particles are
-   dropped when FPS is below `ambientFpsThreshold` (default 60); entity ground shadows are
-   disabled; passive mobs, item frames, paintings and armor stands are culled beyond 32 blocks;
-   signs, chests and banners (block entities) are culled beyond 32 blocks.
-5. **OpenGL state overhead reduction** (`gl.*`).
-   On the OpenGL backend of 26.3, redundant program, vertex array, buffer binding and scissor-box
-   changes are skipped. The Intel-safe path turns off the terrain multi-draw-indirect path, which
-   old Intel Windows OpenGL drivers handle slowly. Only core OpenGL is used; there are no
-   `GL_NV_*` calls and no mesh shaders. On the Vulkan backend this module is inert.
+   Hard per-frame particle cap (`maxParticles`, default 80); falling-leaf and spore particles are
+   dropped when FPS is below `ambientFpsThreshold` (default 75); entity ground shadows are
+   disabled; passive mobs, item frames, paintings and armor stands are culled beyond 24 blocks;
+   signs, chests and banners (block entities) are culled beyond 24 blocks.
+5. **Intel-safe OpenGL path** (`gl.*`).
+   On the OpenGL backend of 26.3, the Intel-safe path turns off the terrain multi-draw-indirect
+   path, which old Intel Windows OpenGL drivers handle slowly. This is the same switch as the
+   vanilla F3 debug shortcut. Only core OpenGL is used; there are no `GL_NV_*` calls and no
+   mesh shaders. On the Vulkan backend this module is inert. UHD-Boost does not cache or skip
+   OpenGL state calls: that broke the hotbar, chat, inventory and the F3 debug screen in 0.1.0, so
+   the state cache was removed in this build.
 
 ## Requirements
 
@@ -98,7 +100,7 @@ Vanilla video settings:
 - Graphics: **Fast**
 - Smooth Lighting: **off** or minimum
 - Entity Distance: **50%**
-- Particles: **Minimal** (UHD-Boost also caps them at 120)
+- Particles: **Minimal** (UHD-Boost also caps them at 80)
 - Entity Shadows: **off** (UHD-Boost forces this off while its entity module is on)
 - Clouds: **off** or Fast
 - Improved Transparency: **off**
@@ -118,7 +120,7 @@ Sodium settings (optional but recommended):
 
 | Key | Action |
 | --- | --- |
-| **F8** | Cycle preset: Default (0.70) → Balanced (0.80) → Ultra (0.65) → Off → Default. Saves the config. |
+| **F8** | Cycle preset: Default (0.65) → Balanced (0.75) → Ultra (0.55) → Off → Default. Saves the config. |
 
 The keybind is in the **UHD-Boost** category under Controls → Key Binds.
 
@@ -127,7 +129,7 @@ The keybind is in the **UHD-Boost** category under Controls → Key Binds.
 | Command | Effect |
 | --- | --- |
 | `/uhdboost` or `/uhdboost status` | Show on/off, preset, scale, Sodium detection and all module toggles. |
-| `/uhdboost on` | Turn the mod on. Restores the 0.70 scale if the preset was Off. |
+| `/uhdboost on` | Turn the mod on. Restores the 0.65 scale if the preset was Off. |
 | `/uhdboost off` | Turn the mod off. Every module becomes a no-op. |
 | `/uhdboost preset <default\|balanced\|ultra\|off>` | Apply a preset and save. |
 | `/uhdboost scale <0.5-1.0>` | Set the render scale, turn the mod on and save. |
@@ -139,10 +141,10 @@ The keybind is in the **UHD-Boost** category under Controls → Key Binds.
 | --- | --- | --- |
 | `enabled` | `true` | Master switch. |
 | `debugHud` | `false` | Small top-left overlay with FPS, preset, scale and Sodium state. |
-| `resolution.scale` | `0.70` | 3D world render target scale (0.50–1.00). |
+| `resolution.scale` | `0.65` | 3D world render target scale (0.50–1.00). |
 | `foliage.enabled` | `true` | Foliage module switch. |
 | `foliage.fastLeaves` | `true` | Force fast leaves. |
-| `foliage.cutoutDistance` | `28.0` | Distance in blocks for decorative cutout culling; 0 disables. |
+| `foliage.cutoutDistance` | `20.0` | Distance in blocks for decorative cutout culling; 0 disables. |
 | `foliage.animatedTextureRadius` | `16.0` | Above 0 enables animation upload throttling; 0 disables. |
 | `occlusion.enabled` | `true` | Occlusion module switch. |
 | `occlusion.radiusChunks` | `4` | Culling only beyond this many chunks (1–16). |
@@ -151,16 +153,15 @@ The keybind is in the **UHD-Boost** category under Controls → Key Binds.
 | `occlusion.minSolidLayers` | `3` | Solid blocks needed on the camera ray (1–8). |
 | `occlusion.aggressive` | `false` | Risky extra culling; leave off unless you accept holes. |
 | `entities.enabled` | `true` | Entity/particle module switch. |
-| `entities.maxParticles` | `120` | Per-frame rendered particle cap; 0 = unlimited. |
+| `entities.maxParticles` | `80` | Per-frame rendered particle cap; 0 = unlimited. |
 | `entities.skipAmbientParticles` | `true` | Drop falling-leaf/spore particles at low FPS. |
-| `entities.ambientFpsThreshold` | `60` | FPS threshold for ambient particle skipping. |
+| `entities.ambientFpsThreshold` | `75` | FPS threshold for ambient particle skipping. |
 | `entities.disableEntityShadows` | `true` | Disable entity ground shadows. |
-| `entities.cullDistance` | `32.0` | Distance cull for passive/decorative entities and block entities; 0 disables. |
+| `entities.cullDistance` | `24.0` | Distance cull for passive/decorative entities and block entities; 0 disables. |
 | `entities.cullPassive` | `true` | Cull passive animals beyond the distance. |
 | `entities.cullDecoration` | `true` | Cull item frames, paintings and armor stands. |
 | `entities.cullBlockEntities` | `true` | Cull signs, chests and banners. |
 | `gl.enabled` | `true` | GL module switch. |
-| `gl.stateCache` | `true` | Skip redundant GL state calls. |
 | `gl.intelSafePaths` | `true` | Disable the slow Intel multi-draw-indirect terrain path. |
 
 Invalid values are clamped on load; a broken JSON file is backed up as `uhdboost.json.broken`
@@ -180,8 +181,10 @@ and replaced by defaults.
 - **Animated texture throttling**: 26.3 animates all block-atlas sprites in one global upload, so
   the mod halves that upload rate instead of filtering per block. `animatedTextureRadius` is the
   on/off gate; Sodium's own animated-texture tracking already limits animation work.
-- **OpenGL module** only runs on the OpenGL backend. On the Vulkan backend the hooks are never
-  called and cost nothing.
+- **OpenGL module** only runs on the OpenGL backend. On the Vulkan backend the hook is never
+  called and costs nothing. The old GL state cache was removed because it could skip a needed
+  OpenGL state change and break the HUD, chat, inventory and the F3 debug screen.
+- An old config file that still has `gl.stateCache` keeps working: the unused field is ignored.
 - FPS numbers depend on the scene; test with `debugHud: true` and compare at the same spot.
 
 ## Build from source
