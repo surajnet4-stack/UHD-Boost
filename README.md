@@ -30,7 +30,7 @@ skipped, it never crashes the game.
 2. **Foliage and fill-rate stripping** (`foliage.*`).
    Forces fast leaves (culls faces between neighbouring leaves, including poplar leaves) in both
    the vanilla compiler and Sodium. Decorative cutout foliage (flowers, grass, ferns, vines,
-   seagrass, keld, shrubs, leaves) beyond `cutoutDistance` (default 28 blocks) is skipped during
+   seagrass, kelp, shrubs, leaves) beyond `cutoutDistance` (default 28 blocks) is skipped during
    chunk tessellation on the vanilla renderer. Animated atlas uploads are throttled to every
    second tick while `animatedTextureRadius` is above 0.
 3. **Underground and occlusion culling** (`occlusion.*`).
@@ -40,7 +40,7 @@ skipped, it never crashes the game.
    default) lowers the test to one layer and also culls when you are underground.
 4. **Entity, block-entity and particle limiter** (`entities.*`).
    Hard per-frame particle cap (`maxParticles`, default 120); falling-leaf and spore particles are
-   dropped when FOS is below `ambientFpsThreshold` (default 60); entity ground shadows are
+   dropped when FPS is below `ambientFpsThreshold` (default 60); entity ground shadows are
    disabled; passive mobs, item frames, paintings and armor stands are culled beyond 32 blocks;
    signs, chests and banners (block entities) are culled beyond 32 blocks.
 5. **OpenGL state overhead reduction** (`gl.*a).
