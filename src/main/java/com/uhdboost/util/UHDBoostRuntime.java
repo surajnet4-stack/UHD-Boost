@@ -24,6 +24,9 @@ public final class UHDBoostRuntime {
 	/** Last chunk column for which the foliage refresh ring was rebuilt. */
 	private static long lastFoliageChunk = Long.MIN_VALUE;
 
+	/** True when the Intel-safe path switched the terrain multi-draw flag off. */
+	private static boolean intelPathApplied;
+
 	private UHDBoostRuntime() {
 	}
 
@@ -89,8 +92,16 @@ public final class UHDBoostRuntime {
 	 */
 	private static void applyIntelSafePath(Minecraft mc) {
 		UHDBoostConfig cfg = UHDBoostConfig.get();
-		if (cfg.enabled && cfg.gl.enabled && cfg.gl.intelSafePaths && mc.multiDrawIndirect) {
-			((MinecraftAccessor) mc).uhdboost$setMultiDrawIndirect(false);
+		if (cfg.enabled && cfg.gl.enabled && cfg.gl.intelSafePaths) {
+			if (mc.multiDrawIndirect) {
+				((MinecraftAccessor) mc).uhdboost$setMultiDrawIndirect(false);
+				intelPathApplied = true;
+			}
+		} else if (intelPathApplied) {
+			intelPathApplied = false;
+			if (!mc.multiDrawIndirect) {
+				((MinecraftAccessor) mc).uhdboost$setMultiDrawIndirect(true);
+			}
 		}
 	}
 

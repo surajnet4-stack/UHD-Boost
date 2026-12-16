@@ -61,8 +61,8 @@ public final class UHDBoostCommands {
 				+ " chunks | layers " + cfg.occlusion.minSolidLayers + " | aggressive " + onOff(cfg.occlusion.aggressive));
 		feedback(source, "  Entities: " + onOff(cfg.entities.enabled) + " | particles " + cfg.entities.maxParticles
 				+ " | cull " + fmt(cfg.entities.cullDistance) + " blocks | shadows " + onOff(!cfg.entities.disableEntityShadows));
-		feedback(source, "  GL: " + onOff(cfg.gl.enabled) + " | stateCache " + onOff(cfg.gl.stateCache)
-				+ " | intelSafePaths " + onOff(cfg.gl.intelSafePaths) + " | debugHud " + onOff(cfg.debugHud));
+		feedback(source, "  GL: " + onOff(cfg.gl.enabled) + " | intelSafePaths " + onOff(cfg.gl.intelSafePaths)
+				+ " | debugHud " + onOff(cfg.debugHud));
 		return 1;
 	}
 
