@@ -1,0 +1,14 @@
+.gradle/
+build/*
+!build/libs/
+build/libs/*
+!build/libs/uhdboost-0.1.0.jar
+run/
+out/
+*.iml
+.idea/
+.vscode/
+bin/
+.classpath
+.project
+.settings/
