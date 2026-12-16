@@ -43,7 +43,7 @@ skipped, it never crashes the game.
    dropped when FPS is below `ambientFpsThreshold` (default 60); entity ground shadows are
    disabled; passive mobs, item frames, paintings and armor stands are culled beyond 32 blocks;
    signs, chests and banners (block entities) are culled beyond 32 blocks.
-5. **OpenGL state overhead reduction** (`gl.*a).
+5. **OpenGL state overhead reduction** (`gl.*`).
    On the OpenGL backend of 26.3, redundant program, vertex array, buffer binding and scissor-box
    changes are skipped. The Intel-safe path turns off the terrain multi-draw-indirect path, which
    old Intel Windows OpenGL drivers handle slowly. Only core OpenGL is used; there are no
@@ -64,8 +64,8 @@ skipped, it never crashes the game.
 1. Install **Java 25** (for example Eclipse Temurin 25). Make sure the Minecraft launcher profile
    uses that Java runtime, or use the launcher's bundled Java 25 runtime for 26.3.
 2. In the Minecraft launcher, create a **Fabric** installation for Minecraft **26.3** with
-   Fabric Loader **1.0.20** or newer, and start it once to create the game folder.
-3. Open the mods folder (`\%APPDATA\%\.minecraft\mods` on Windows).
+   Fabric Loader **0.20.1** or newer, and start it once to create the game folder.
+3. Open the mods folder (`%APPDATA%\.minecraft\mods` on Windows).
 4. Copy these files into `mods/`:
    - `uhdboost-0.1.0.jar` (from `build/libs/`)
    - `fabric-api-0.169.4+26.3.jar`
@@ -81,7 +81,7 @@ the official Mojang names.
 In the launcher: Installation → Edit → More Options → JVM arguments:
 
 ```
--xms1G -Xmx2G -XX:+UseG1GC -XX:)UnlockExperimentalVMOptions -XX:)ParallelRefProcenabled -XX:MaxGCPauseMillis=200 -XX:G1NewSizePercent=20 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=15 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:)nitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -XX:)DisableExplicitGC
+-Xms1G -Xmx2G -XX:+UseG1GC -XX:+UnlockExperimentalVMOptions -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:G1NewSizePercent=20 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=15 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -XX:+DisableExplicitGC
 ```
 
 Notes:
@@ -94,11 +94,11 @@ Notes:
 ## Recommended in-game settings to pair with UHD-Boost
 
 Vanilla video settings:
-- Render Distance: **8-10 chunks**
+- Render Distance: **8–10 chunks**
 - Graphics: **Fast**
 - Smooth Lighting: **off** or minimum
 - Entity Distance: **50%**
-- Particles: **Minimal** (UHDB-Boost also caps them at 120)
+- Particles: **Minimal** (UHD-Boost also caps them at 120)
 - Entity Shadows: **off** (UHD-Boost forces this off while its entity module is on)
 - Clouds: **off** or Fast
 - Improved Transparency: **off**
@@ -106,21 +106,21 @@ Vanilla video settings:
 - VSync: **off** if you want the highest FPS, on only if you see tearing
 
 Sodium settings (optional but recommended):
-- Quality → Leaves: **Fast** (UHDB-Boost also forces fast leaves)
+- Quality → Leaves: **Fast** (UHD-Boost also forces fast leaves)
 - Quality → Lighting / Smooth Lighting: low or off
 - Performance → Animate Only Visible Textures: **on**
-- Performance → Chunk Builder Threads: **2-3** on a 4-thread laptop (leave headroom for the game)
+- Performance → Chunk Builder Threads: **2–3** on a 4-thread laptop (leave headroom for the game)
 - Performance → Use Persistent Mapping: **off** on old Intel OpenGL drivers
 - Performance → CPU Render-Ahead Limit: **1** or **2**
-- Keep Sodium's own render distance at 8-10 chunks as well.
+- Keep Sodium's own render distance at 8–10 chunks as well.
 
 ## Keybind
 
 | Key | Action |
 | --- | --- |
-| **F8** | Cycle preset: Default (0.70) → Balanced (0.80) → Ultra (0.65) → Off →Default. Saves the config. |
+| **F8** | Cycle preset: Default (0.70) → Balanced (0.80) → Ultra (0.65) → Off → Default. Saves the config. |
 
-The keybind is in the **UH B-Boost** category under Controls → Key Binds.
+The keybind is in the **UHD-Boost** category under Controls → Key Binds.
 
 ## Commands (`/uhdboost`)
 
@@ -129,7 +129,7 @@ The keybind is in the **UH B-Boost** category under Controls → Key Binds.
 | `/uhdboost` or `/uhdboost status` | Show on/off, preset, scale, Sodium detection and all module toggles. |
 | `/uhdboost on` | Turn the mod on. Restores the 0.70 scale if the preset was Off. |
 | `/uhdboost off` | Turn the mod off. Every module becomes a no-op. |
-| `/uhdboost preset <default|balanced|ultra|off>` | Apply a preset and save. |
+| `/uhdboost preset <default\|balanced\|ultra\|off>` | Apply a preset and save. |
 | `/uhdboost scale <0.5-1.0>` | Set the render scale, turn the mod on and save. |
 | `/uhdboost reload` | Reload `config/uhdboost.json` from disk. |
 
@@ -148,7 +148,7 @@ The keybind is in the **UH B-Boost** category under Controls → Key Binds.
 | `occlusion.radiusChunks` | `4` | Culling only beyond this many chunks (1–16). |
 | `occlusion.skipUnderground` | `true` | Skip sections fully below the surface. |
 | `occlusion.skipOccluded` | `true` | Skip sections behind solid layers. |
-| `occlusion.minSolidLayers` | `3` | Solid blocks needed on the camera ray (1‐8). |
+| `occlusion.minSolidLayers` | `3` | Solid blocks needed on the camera ray (1–8). |
 | `occlusion.aggressive` | `false` | Risky extra culling; leave off unless you accept holes. |
 | `entities.enabled` | `true` | Entity/particle module switch. |
 | `entities.maxParticles` | `120` | Per-frame rendered particle cap; 0 = unlimited. |
@@ -173,14 +173,14 @@ and replaced by defaults.
 - **Occlusion culling** filters the vanilla renderer's visible-section list. Sodium builds its own
   visible-section list, so this module does not cull Sodium terrain; entity and block-entity
   culling still work with Sodium.
-- ,*Foliage distance cutoff** is applied by the vanilla section compiler. Sodium replaces that
+- **Foliage distance cutoff** is applied by the vanilla section compiler. Sodium replaces that
   compiler, so the cutoff is inactive with Sodium (fast leaves still apply). On vanilla, sections
-  near the cutoff are re-meshed when you enter a new chunk column; set `cutoutDistance` to `0` whether
+  near the cutoff are re-meshed when you enter a new chunk column; set `cutoutDistance` to `0` if
   you prefer no re-mesh work.
 - **Animated texture throttling**: 26.3 animates all block-atlas sprites in one global upload, so
   the mod halves that upload rate instead of filtering per block. `animatedTextureRadius` is the
   on/off gate; Sodium's own animated-texture tracking already limits animation work.
-- ,*OpenGL module** only runs on the OpenGL backend. On the Vulkan backend the hooks are never
+- **OpenGL module** only runs on the OpenGL backend. On the Vulkan backend the hooks are never
   called and cost nothing.
 - FPS numbers depend on the scene; test with `debugHud: true` and compare at the same spot.
 
