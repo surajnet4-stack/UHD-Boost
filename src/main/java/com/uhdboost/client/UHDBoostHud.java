@@ -29,6 +29,10 @@ public final class UHDBoostHud implements HudElement {
 			if (mc == null || mc.font == null) {
 				return;
 			}
+			// No debug overlay work while the HUD is hidden with F1.
+			if (mc.gui != null && mc.gui.hud != null && mc.gui.hud.isHidden()) {
+				return;
+			}
 			String line1 = "UHD-Boost | FPS " + mc.getFps()
 					+ " | Preset " + cfg.currentPreset().displayName
 					+ " | Scale " + fmt(cfg.effectiveScale())

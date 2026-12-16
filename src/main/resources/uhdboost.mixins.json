@@ -7,7 +7,6 @@
 	"client": [
 		"BlockEntityRenderDispatcherMixin",
 		"GameRendererMixin",
-		"GlStateManagerMixin",
 		"LevelExtractorMixin",
 		"LevelRendererMixin",
 		"MinecraftAccessor",
